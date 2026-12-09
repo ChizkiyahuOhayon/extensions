@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arete Robotics</title>
-<meta name="description" content="Arete Robotics turns everyday human work into data robots can learn from: hand motion, language and the 3D spaces where it happens.">
+<meta name="description" content="Arete Robotics licenses and labels first-person video of real work for robot learning, with 3D hands, actions and language.">
 <meta property="og:title" content="Arete Robotics">
-<meta property="og:description" content="We turn everyday human work into data robots can learn from: hand motion, language, and the 3D spaces where it happens.">
-<meta property="og:image" content="https://arete-robotics.com/media/hero.jpg">
+<meta property="og:description" content="First-person video of real work, labelled with 3D hands, actions and language, ready to train on.">
+<meta property="og:image" content="https://arete-robotics.com/media/share.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" sizes="32x32">
@@ -71,12 +71,41 @@ p, li { text-wrap: pretty; }
 /* media */
 .media { position: relative; margin-top: clamp(48px, 6vw, 80px); }
 .media.full video, .media.full img { display: block; width: 100%; height: min(56.25vw, 86vh); object-fit: cover; }
+.media.six video { height: auto; aspect-ratio: 8 / 3; }
 .media.framed { max-width: 1200px; margin-left: auto; margin-right: auto; padding: 0 var(--gutter); }
 .media.framed img { display: block; width: 100%; height: auto; border-radius: 18px; }
 .vctl { position: absolute; right: max(var(--gutter), 16px); bottom: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(210,210,215,.64); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #1d1d1f; cursor: pointer; transition: background-color .2s; }
 .vctl:hover { background: rgba(232,232,237,.8); }
 .vctl svg { width: 14px; height: 14px; }
 .vctl .i-play { display: none; } .vctl[aria-pressed="true"] .i-play { display: block; } .vctl[aria-pressed="true"] .i-pause { display: none; }
+
+/* hero: camera image against labels */
+.see { max-width: 1200px; margin: clamp(40px, 4.4vw, 64px) auto 0; padding: 0 var(--gutter); }
+.stage { margin: 0; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #111; --x: 26%; }
+.stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage canvas { pointer-events: none; }
+.wipe { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none; }
+.wipe::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 100vh; }
+.wipe::-moz-range-thumb { width: 44px; height: 100vh; border: 0; }
+.cut { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #f5f5f7; pointer-events: none; }
+.cut svg { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 12px; border-radius: 50%; background: #f5f5f7; color: #1d1d1f; overflow: visible; }
+.wipe:focus-visible + .cut svg { outline: 2px solid var(--focus); outline-offset: 3px; }
+.stage .vctl { right: 16px; }
+.ends { display: flex; justify-content: space-between; margin-top: 14px; font-size: 14px; line-height: 1.43; letter-spacing: -.016em; color: var(--fg2); }
+.read { margin: 28px 0 0; display: grid; grid-template-columns: 1.7fr 1.5fr .8fr 1.5fr .8fr; gap: 24px; }
+.read dt { font-size: 14px; line-height: 1.43; letter-spacing: -.016em; color: var(--fg2); }
+.read dd { margin: 4px 0 0; font-size: 17px; line-height: 1.35; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.read .step dd { white-space: normal; min-height: 2.7em; }
+.how { margin-top: 20px; max-width: 60em; font-size: 14px; line-height: 1.43; letter-spacing: -.016em; color: var(--fg2); }
+
+/* data you can license */
+.kinds { max-width: 980px; margin: clamp(48px, 6vw, 80px) auto 0; padding: 0 var(--gutter); }
+.kinds > div { display: grid; grid-template-columns: 5fr 7fr; gap: 8px 48px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--line); }
+.kinds > div:last-child { border-bottom: 1px solid var(--line); }
+.kinds dt { font-family: var(--display); font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; line-height: 1.125; letter-spacing: -.008em; }
+.kinds dd { margin: 0; color: var(--fg2); text-wrap: pretty; }
+.kinds + .copy { margin-top: 40px; }
+.kinds + .copy .body { text-wrap: balance; }
 
 /* your video */
 .cols { max-width: 1200px; margin: clamp(48px, 6vw, 80px) auto 0; padding: 0 var(--gutter); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
@@ -97,13 +126,25 @@ p, li { text-wrap: pretty; }
 .company em { font-style: italic; color: var(--fg); }
 .company .actions { justify-content: flex-start; }
 
+/* ego2lerobot */
+.use { max-width: 980px; margin: clamp(48px, 6vw, 80px) auto 0; padding: 0 var(--gutter); }
+.use pre, .use dt { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; line-height: 1.6; letter-spacing: 0; }
+.use pre { margin: 0; padding: 28px 32px; border-radius: 18px; background: var(--card); white-space: pre-wrap; overflow-wrap: anywhere; }
+.use pre:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.use pre span { display: block; }
+.use h3 { margin: 56px 0 16px; }
+.use dl { margin: 0; }
+.use dl > div { display: grid; grid-template-columns: 5fr 7fr; gap: 4px 48px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line); }
+.use dl > div:last-child { border-bottom: 1px solid var(--line); }
+.use dd { margin: 0; color: var(--fg2); }
+
 /* latest */
 .latest-head { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: end; justify-content: space-between; gap: 24px; }
 .pager { display: flex; gap: 12px; }
 .pager button { width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--card); color: var(--fg); cursor: pointer; transition: opacity .2s; }
 .pager button:disabled { opacity: .35; cursor: default; }
 .pager svg { width: 14px; height: 14px; }
-.cards { display: grid; grid-auto-flow: column; grid-auto-columns: min(360px, 82vw); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px max(var(--gutter), calc((100vw - 1200px) / 2 + var(--gutter))) 8px; scroll-padding-inline: max(var(--gutter), calc((100vw - 1200px) / 2 + var(--gutter))); scrollbar-width: none; overscroll-behavior-x: contain; }
+.cards { display: grid; grid-auto-flow: column; grid-auto-columns: min(360px, 82vw); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px max(var(--gutter), calc((100% - 1200px) / 2 + var(--gutter))) 8px; scroll-padding-inline: max(var(--gutter), calc((100% - 1200px) / 2 + var(--gutter))); scrollbar-width: none; overscroll-behavior-x: contain; }
 .cards::-webkit-scrollbar { display: none; }
 .card { scroll-snap-align: start; background: var(--card); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .4s var(--ease); }
 .card:hover { transform: translateY(-2px); }
@@ -118,15 +159,19 @@ footer a { color: var(--fg); } footer a:hover { text-decoration: underline; text
 footer nav { display: flex; gap: 20px; justify-content: flex-end; }
 footer .credit { grid-column: 1 / -1; }
 
-/* the one entrance */
-@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.hero h1, .hero .lead, .hero .actions { animation: rise .7s var(--ease) both; }
-.hero .lead { animation-delay: .08s; } .hero .actions { animation-delay: .16s; }
-.hero { padding-top: calc(48px + var(--tile-y) * .75); }
+.hero { padding-top: calc(48px + clamp(48px, 5vw, 72px)); }
 
 @media (max-width: 860px) { .links { display: none; } }
 @media (max-width: 760px) {
   .cols { grid-template-columns: 1fr; }
+  .kinds > div, .use dl > div { grid-template-columns: 1fr; }
+  .kinds > div { padding: 22px 0; }
+  .use pre { padding: 20px; border-radius: 12px; }
+  .read { grid-template-columns: 1.7fr 1fr; gap: 16px 24px; }
+  .read .step { grid-column: 1 / -1; }
+  .read .step dd { min-height: 0; }
+  .stage { border-radius: 12px; }
+  .media.six video { aspect-ratio: 16 / 9; object-position: left; } /* four of the six clips */
   .start > div { grid-template-columns: 1fr; }
   .start .btn { justify-self: start; }
   .company { grid-template-columns: 1fr; gap: 28px; }
@@ -136,7 +181,6 @@ footer .credit { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero h1, .hero .lead, .hero .actions { animation: none; }
   .card, .card:hover { transition: none; transform: none; }
 }
 </style>
@@ -145,27 +189,64 @@ footer .credit { grid-column: 1 / -1; }
 <nav class="nav" aria-label="Main">
   <a class="brand" href="#top"><svg class="mark" viewBox="14.51 19.66 84.26 60.69" aria-hidden="true"><defs><linearGradient id="navg" gradientUnits="userSpaceOnUse" x1="45.51" y1="29.89" x2="85.98" y2="60.81"><stop offset="0" stop-color="currentColor"/><stop offset="1" style="stop-color:var(--mark-tail)"/></linearGradient></defs><path d="M71.56 26.60L71.23 27.52L70.90 28.45L70.57 29.38L70.24 30.30L69.91 31.22L69.57 32.15L69.24 33.06L68.89 33.98L68.55 34.90L68.20 35.81L67.84 36.72L67.48 37.63L67.12 38.54L66.75 39.44L66.37 40.34L65.99 41.23L65.61 42.13L65.22 43.02L64.82 43.90L64.41 44.79L64.00 45.67L63.59 46.54L63.16 47.41L62.73 48.28L62.29 49.14L61.85 49.99L61.40 50.84L60.94 51.68L60.47 52.52L59.99 53.35L59.51 54.17L59.01 54.99L58.51 55.80L57.99 56.60L57.47 57.39L56.94 58.16L56.40 58.93L55.84 59.69L55.28 60.44L54.70 61.17L54.12 61.88L53.52 62.59L52.91 63.27L52.29 63.94L51.66 64.58L51.01 65.21L50.35 65.81L49.68 66.39L49.00 66.95L48.31 67.47L47.61 67.97L46.90 68.43L46.17 68.86L45.44 69.26L44.70 69.61L43.96 69.93L43.20 70.21L42.45 70.45L41.69 70.64L40.92 70.79L40.16 70.90L39.39 70.97L38.63 70.99L37.88 70.97L37.14 70.90L36.43 70.79L35.73 70.64L35.06 70.44L34.40 70.20L33.78 69.91L33.17 69.57L32.59 69.20L32.03 68.78L31.49 68.32L30.98 67.82L30.49 67.29L30.03 66.71L29.59 66.11L29.18 65.47L28.80 64.80L28.44 64.11L28.10 63.39L27.79 62.65L27.51 61.88L27.26 61.11L27.02 60.31L26.82 59.51L26.64 58.69L26.48 57.86L26.35 57.02L26.24 56.17L26.15 55.32L26.08 54.46L26.04 53.60L26.02 52.73L26.02 51.87L26.04 51.00L26.08 50.13L26.14 49.27L26.22 48.41L26.33 47.56L26.45 46.72L26.60 45.88L26.77 45.06L26.96 44.24L27.17 43.44L27.41 42.66L27.67 41.89L27.95 41.14L28.25 40.41L28.58 39.70L28.93 39.02L29.30 38.36L29.69 37.74L30.10 37.15L30.52 36.59L30.97 36.08L31.43 35.60L31.90 35.16L32.39 34.76L32.89 34.41L33.39 34.10L33.91 33.83L34.44 33.60L34.98 33.42L35.54 33.27L36.10 33.16L36.67 33.09L37.24 33.05L37.78 33.06L38.28 33.10L38.75 33.18L39.18 33.30L39.60 33.46L40.02 33.67L40.45 33.93L40.89 34.23L41.33 34.59L42.82 35.59L45.72 36.18L48.55 35.35L50.68 33.29L51.61 30.46L51.13 27.51L49.35 25.13L48.24 24.32L47.04 23.58L45.75 22.91L44.39 22.33L42.97 21.85L41.51 21.50L40.03 21.27L38.57 21.17L37.13 21.19L35.73 21.31L34.35 21.53L33.00 21.84L31.67 22.26L30.38 22.76L29.12 23.35L27.91 24.03L26.76 24.78L25.68 25.60L24.66 26.48L23.70 27.41L22.82 28.39L22.01 29.40L21.27 30.44L20.59 31.50L19.97 32.58L19.40 33.67L18.89 34.77L18.44 35.88L18.03 37.00L17.66 38.12L17.34 39.24L17.06 40.37L16.81 41.49L16.60 42.62L16.43 43.74L16.28 44.86L16.17 45.98L16.09 47.10L16.04 48.21L16.02 49.33L16.02 50.44L16.05 51.55L16.11 52.65L16.19 53.76L16.30 54.87L16.45 55.97L16.62 57.08L16.82 58.18L17.05 59.28L17.32 60.38L17.62 61.47L17.95 62.56L18.33 63.64L18.74 64.72L19.19 65.78L19.69 66.84L20.24 67.88L20.83 68.90L21.48 69.91L22.18 70.89L22.94 71.84L23.75 72.76L24.62 73.64L25.55 74.47L26.54 75.25L27.58 75.96L28.67 76.61L29.81 77.18L30.99 77.67L32.19 78.08L33.41 78.40L34.65 78.63L35.89 78.78L37.12 78.85L38.34 78.84L39.55 78.76L40.74 78.61L41.92 78.39L43.08 78.11L44.22 77.77L45.33 77.37L46.41 76.92L47.46 76.41L48.48 75.87L49.47 75.28L50.42 74.65L51.33 73.99L52.21 73.30L53.06 72.59L53.88 71.85L54.67 71.09L55.43 70.31L56.16 69.52L56.87 68.71L57.55 67.89L58.21 67.05L58.85 66.21L59.46 65.35L60.06 64.49L60.64 63.62L61.20 62.74L61.74 61.86L62.27 60.97L62.78 60.07L63.28 59.17L63.77 58.26L64.24 57.35L64.70 56.44L65.14 55.52L65.58 54.59L66.00 53.67L66.42 52.74L66.82 51.81L67.22 50.87L67.60 49.94L67.98 49.00L68.34 48.06L68.70 47.11L69.05 46.17L69.39 45.22L69.73 44.27L70.05 43.32L70.37 42.36L70.68 41.41L70.99 40.45L71.29 39.49L71.58 38.53L71.86 37.57L72.14 36.61L72.41 35.65L72.68 34.68L72.94 33.72L73.19 32.75L73.43 31.78L73.67 30.81L73.90 29.84L74.12 28.86L74.34 27.89L74.50 27.05L74.35 26.34L73.89 25.79L73.23 25.52L72.51 25.58L71.91 25.97L71.69 26.26Z" fill="currentColor"/><path d="M41.33 34.59L41.79 34.99L42.26 35.44L42.74 35.94L43.22 36.47L43.71 37.04L44.21 37.64L44.70 38.27L45.20 38.93L45.70 39.61L46.21 40.31L46.71 41.03L47.21 41.76L47.71 42.52L48.22 43.28L48.72 44.06L49.22 44.85L49.72 45.65L50.23 46.46L50.73 47.28L51.23 48.10L51.73 48.94L52.23 49.78L52.74 50.62L53.24 51.47L53.74 52.33L54.24 53.19L54.74 54.06L55.24 54.93L55.75 55.80L56.25 56.68L56.75 57.57L57.26 58.46L57.77 59.35L58.28 60.25L58.79 61.15L59.32 62.06L59.85 62.97L60.40 63.89L60.97 64.81L61.57 65.72L62.22 66.64L62.91 67.54L63.66 68.44L64.48 69.31L65.37 70.16L66.35 70.95L67.42 71.68L68.57 72.32L69.81 72.86L71.13 73.27L72.52 73.52L73.94 73.61L75.36 73.52L76.75 73.27L78.06 72.87L79.30 72.34L80.43 71.72L81.48 71.03L82.45 70.30L83.34 69.53L84.17 68.74L84.96 67.93L85.69 67.11L86.40 66.29L87.07 65.47L87.72 64.64L88.34 63.81L88.95 62.99L87.76 62.10L84.20 59.51L82.99 58.61L82.42 59.38L81.85 60.13L81.28 60.86L80.71 61.57L80.13 62.25L79.55 62.90L78.96 63.51L78.37 64.09L77.78 64.61L77.19 65.07L76.60 65.48L76.04 65.81L75.49 66.07L74.96 66.25L74.44 66.36L73.94 66.39L73.44 66.36L72.93 66.25L72.40 66.07L71.86 65.82L71.32 65.50L70.78 65.11L70.24 64.66L69.72 64.15L69.20 63.59L68.69 62.97L68.19 62.30L67.70 61.60L67.23 60.86L66.77 60.09L66.32 59.30L65.90 58.48L65.49 57.65L65.10 56.79L64.73 55.92L64.37 55.04L64.03 54.14L63.69 53.24L63.37 52.32L63.05 51.39L62.74 50.46L62.43 49.53L62.13 48.58L61.82 47.63L61.52 46.68L61.21 45.72L60.89 44.76L60.57 43.79L60.24 42.83L59.90 41.85L59.55 40.88L59.18 39.91L58.80 38.93L58.39 37.95L57.97 36.97L57.52 35.99L57.04 35.01L56.53 34.03L55.99 33.05L55.41 32.08L54.79 31.11L54.13 30.14L53.41 29.19L52.63 28.25L51.78 27.32L50.87 26.42L49.88 25.55L48.80 24.72L46.10 23.53L43.16 23.74L40.65 25.31L39.16 27.87L39.02 30.84L40.27 33.54L40.27 33.54Z" fill="url(#navg)"/><path d="M76.80 27.00L76.73 27.74L76.51 28.45L76.16 29.11L75.69 29.69L75.11 30.16L74.45 30.51L73.74 30.73L73.00 30.80L72.26 30.73L71.55 30.51L70.89 30.16L70.31 29.69L69.84 29.11L69.49 28.45L69.27 27.74L69.20 27.00L69.27 26.26L69.49 25.55L69.84 24.89L70.31 24.31L70.89 23.84L71.55 23.49L72.26 23.27L73.00 23.20L73.74 23.27L74.45 23.49L75.11 23.84L75.69 24.31L76.16 24.89L76.51 25.55L76.73 26.26L76.78 26.63Z" fill="currentColor"/><path d="M89.18 47.89L91.38 53.38L97.27 53.77L92.74 57.56L94.18 63.29L89.18 60.15L84.18 63.29L85.62 57.56L81.09 53.77L86.98 53.38Z" style="fill:var(--mark-star)"/></svg><span>Arete Robotics</span></a>
   <div class="links">
-    <a href="#your-video">Your video</a><a href="#data">Dataset</a><a href="#scan">Arete Scan</a><a href="#code">ego2lerobot</a><a href="#company">Company</a>
+    <a href="#license">Data</a><a href="#your-video">Your video</a><a href="#data">Open dataset</a><a href="#scan">Arete Scan</a><a href="#code">ego2lerobot</a><a href="#company">Company</a>
   </div>
   <a class="contact" href="mailto:hello@arete-robotics.com">Contact</a>
 </nav>
 <main>
-<section class="tile t-dark hero flush" id="top">
+<section class="tile t-dark hero" id="top">
   <div class="copy">
     <h1>Robots that learn from people</h1>
-    <p class="lead">We turn everyday human work into data robots can learn from: hand motion, language, and the 3D spaces where it happens.</p>
+    <p class="lead">First-person video of real work, labelled with 3D hands, actions and language, ready to train on.</p>
     <div class="actions">
-      <a class="btn" href="mailto:hello@arete-robotics.com">Get in touch</a>
-      <a class="btn line" href="#data">See our dataset</a>
+      <a class="btn" href="mailto:hello@arete-robotics.com?subject=Data%20samples">Ask for samples</a>
+      <a class="btn line" href="#data">See the open dataset</a>
     </div>
   </div>
-  <figure class="media full">
-    <video autoplay muted loop playsinline preload="metadata" poster="media/hero.jpg" aria-label="A factory worker's hands at work, filmed from a head-mounted camera"><source src="media/hero.mp4" type="video/mp4"></video>
-    <button class="vctl" type="button" aria-label="Pause video" aria-pressed="false"><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="2.6" height="10" rx="1" fill="currentColor"/><rect x="8.4" y="2" width="2.6" height="10" rx="1" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg></button>
+  <figure class="see">
+    <div class="stage media">
+      <video autoplay muted loop playsinline preload="auto" poster="media/hero-work.jpg" aria-label="A worker places cables into a case, filmed from a head-mounted camera"><source src="media/hero-work.mp4" type="video/mp4"></video>
+      <canvas aria-hidden="true"></canvas>
+      <input class="wipe" type="range" min="0" max="100" value="26" aria-label="Divider between the camera image and the labels">
+      <div class="cut" aria-hidden="true"><svg viewBox="0 0 20 14"><path d="M6.5 2 1.5 7l5 5M13.5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <button class="vctl" type="button" aria-label="Pause video" aria-pressed="false"><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="2.6" height="10" rx="1" fill="currentColor"/><rect x="8.4" y="2" width="2.6" height="10" rx="1" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg></button>
+    </div>
+    <figcaption>
+      <p class="ends"><span>Camera</span><span>Labels</span></p>
+      <dl class="read">
+        <div class="step"><dt>Step</dt><dd data-r="step">place cable connector into slot</dd></div>
+        <div><dt>Left wrist</dt><dd data-r="lw">&nbsp;</dd></div>
+        <div><dt>Left grip</dt><dd data-r="lg">&nbsp;</dd></div>
+        <div><dt>Right wrist</dt><dd data-r="rw">&nbsp;</dd></div>
+        <div><dt>Right grip</dt><dd data-r="rg">&nbsp;</dd></div>
+      </dl>
+      <p class="how">Labelled automatically by our own pipeline. Wrist positions are metres from the camera (x right, y down, z forward), estimated from one camera. Grip is the distance from thumb to index finger.</p>
+    </figcaption>
   </figure>
 </section>
 
-<section class="tile t-light" id="your-video">
+<section class="tile t-light" id="license">
+  <div class="copy">
+    <h2>Data you can license</h2>
+    <p class="lead">Five kinds of recording, from head cameras to robot teleoperation. Tell us the setting and the hours you need, and we send matching clips.</p>
+  </div>
+  <dl class="kinds">
+    <div><dt>Stereo head camera</dt><dd>Two synced 1080p views at 30 fps, with a 200 Hz IMU and calibration. Factories, shops, homes and warehouses.</dd></div>
+    <div><dt>RGB and depth</dt><dd>A worn camera with colour, depth and IMU, recorded on factory floors.</dd></div>
+    <div><dt>Handheld gripper</dt><dd>A gripper and a six-camera head rig, mostly in homes, with task annotations.</dd></div>
+    <div><dt>Tactile gloves</dt><dd>Video with tactile gloves on both hands.</dd></div>
+    <div><dt>Teleoperation</dt><dd>Wheeled dual-arm robots and humanoids.</dd></div>
+  </dl>
+  <div class="copy">
+    <p class="body">The stereo video can come with 3D hands, wrist pose, grip and timed steps, in LeRobot format.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:hello@arete-robotics.com?subject=Data%20samples">Ask for samples</a>
+      <a class="btn line" href="https://huggingface.co/datasets/arete-robotics/stereo-hands-sample">Open a labelled stereo sample</a>
+    </div>
+  </div>
+</section>
+
+<section class="tile t-alt" id="your-video">
   <div class="copy">
     <h2>Send us a few minutes of video. We label them for free.</h2>
     <p class="lead">If your team films hands-on work, we turn that footage into robot training data.</p>
@@ -215,8 +296,8 @@ footer .credit { grid-column: 1 / -1; }
       <a class="btn line" href="https://huggingface.co/datasets/arete-robotics/egocentric-10k-actions#benchmark-where-will-the-hand-be-in-one-second">Read the benchmark</a>
     </div>
   </div>
-  <figure class="media full">
-    <video autoplay muted loop playsinline preload="metadata" poster="media/hands.jpg" aria-label="Factory work with 3D hand keypoints drawn on each hand"><source src="media/hands.mp4" type="video/mp4"></video>
+  <figure class="media full six">
+    <video autoplay muted loop playsinline preload="metadata" poster="media/factories.jpg" aria-label="Six clips of factory work from the dataset with hand keypoints drawn on each hand"><source src="media/factories.mp4" type="video/mp4"></video>
     <button class="vctl" type="button" aria-label="Pause video" aria-pressed="false"><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="2.6" height="10" rx="1" fill="currentColor"/><rect x="8.4" y="2" width="2.6" height="10" rx="1" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg></button>
   </figure>
 </section>
@@ -241,7 +322,17 @@ footer .credit { grid-column: 1 / -1; }
       <a class="btn" href="https://github.com/arete-robotics/ego2lerobot">View on GitHub</a>
     </div>
   </div>
-  <figure class="media framed"><img src="media/grid.jpg" width="1920" height="792" loading="lazy" alt="Six factory videos with hand keypoints and task labels produced by ego2lerobot"></figure>
+  <div class="use">
+    <pre tabindex="0" aria-label="Install and run ego2lerobot"><code><span>pip install git+https://github.com/arete-robotics/ego2lerobot</span>
+<span>ego2lerobot run clip.mp4 --out my_dataset --hfov 90 --default-task "fold the towel"</span></code></pre>
+    <h3>What each frame holds</h3>
+    <dl>
+      <div><dt>observation.hands.kp3d</dt><dd>21 joints per hand, in metres from the camera</dd></div>
+      <div><dt>observation.hands.ee</dt><dd>Wrist position, palm rotation and grip</dd></div>
+      <div><dt>action</dt><dd>The same values one frame later</dd></div>
+      <div><dt>task</dt><dd>The instruction for the step</dd></div>
+    </dl>
+  </div>
 </section>
 
 <section class="tile t-light" id="company">
@@ -250,7 +341,7 @@ footer .credit { grid-column: 1 / -1; }
     <div>
       <h2>Excellence, practised.</h2>
       <p class="first"><em>Aretē (ἀρετή)</em> is the Greek word for excellence that comes from doing a thing well, again and again. Arete Robotics builds the data and tools that let robots learn the way people do: by watching skilled work.</p>
-      <p>We label first-person video for robot learning, from public datasets or your own footage. Send us a few minutes and we will label it for free so you can judge the quality.</p>
+      <p>We license and label first-person data, and we publish tools and sample datasets that anyone can check.</p>
       <div class="actions"><a class="btn" href="mailto:hello@arete-robotics.com">hello@arete-robotics.com</a></div>
     </div>
   </div>
@@ -265,11 +356,10 @@ footer .credit { grid-column: 1 / -1; }
     </div>
   </div>
   <div class="cards">
-    <a class="card" href="https://huggingface.co/datasets/arete-robotics/egocentric-10k-actions"><img src="media/hands.jpg" alt="" loading="lazy"><p class="meta"><span>Dataset</span><time datetime="2026-12-08">December 8, 2026</time></p><h3>Egocentric-10K Actions 3.0: 1,807 episodes from 85 factories, with faces blurred</h3></a>
-    <a class="card" href="notes/mono-vs-stereo/"><img src="media/mono-vs-stereo.jpg" alt="" loading="lazy"><p class="meta"><span>Technical note</span><time datetime="2026-11-27">November 27, 2026</time></p><h3>How far off is hand depth from one head camera? One camera against stereo on 15,371 hand frames</h3></a>
+    <a class="card" href="https://huggingface.co/datasets/arete-robotics/egocentric-10k-actions"><img src="media/card-dataset3.jpg" alt="" loading="lazy"><p class="meta"><span>Dataset</span><time datetime="2026-12-08">December 8, 2026</time></p><h3>Egocentric-10K Actions 3.0: 1,807 episodes from 85 factories, with faces blurred</h3></a>
+    <a class="card" href="notes/mono-vs-stereo/"><img src="media/card-depth-note.jpg" alt="" loading="lazy"><p class="meta"><span>Technical note</span><time datetime="2026-11-27">November 27, 2026</time></p><h3>How far off is hand depth from one head camera? One camera against stereo on 15,371 hand frames</h3></a>
     <a class="card" href="https://apps.apple.com/us/app/couple-atlas-love-days-map/id6829109302"><img src="media/coupleatlas.jpg" alt="" loading="lazy"><p class="meta"><span>App</span><time datetime="2026-11-05">November 5, 2026</time></p><h3>Couple Atlas is live on the App Store: days together and places visited, kept on your iPhone</h3></a>
     <a class="card" href="https://apps.apple.com/us/app/arete-scan/id6823256128"><img src="media/scan.jpg" alt="" loading="lazy"><p class="meta"><span>App</span><time datetime="2026-11-04">November 4, 2026</time></p><h3>Arete Scan is live on the App Store, free, with MuJoCo and Isaac Sim export</h3></a>
-    <a class="card" href="scan/index.html"><img src="media/sim.jpg" alt="" loading="lazy"><p class="meta"><span>App</span><time datetime="2026-10-15">October 15, 2026</time></p><h3>Arete Scan submitted to the App Store, with MuJoCo and Isaac Sim export</h3></a>
     <a class="card" href="https://github.com/arete-robotics/ego2lerobot"><img src="media/grid.jpg" alt="" loading="lazy"><p class="meta"><span>Open source</span><time datetime="2026-10-12">October 12, 2026</time></p><h3>ego2lerobot 0.1.0: first-person video to LeRobot datasets</h3></a>
     <a class="card" href="https://huggingface.co/datasets/arete-robotics/egocentric-10k-actions-sample"><img src="media/hero.jpg" alt="" loading="lazy"><p class="meta"><span>Dataset</span><time datetime="2026-10-12">October 12, 2026</time></p><h3>A free 41-minute sample of labelled factory work</h3></a>
   </div>
@@ -278,9 +368,9 @@ footer .credit { grid-column: 1 / -1; }
 
 <footer class="t-alt">
   <div class="in">
-    <div>Copyright © 2026 Arete Robotics. Privacy: <a href="scan/privacy.html">Arete Scan</a>, <a href="coupleatlas/privacy.html">Couple Atlas</a>, <a href="venuelens/privacy.html">VenueLens</a>, <a href="surerec/privacy.html">SureRec</a>.</div>
+    <div>Copyright © 2026 Arete Robotics, Inc. Privacy: <a href="scan/privacy.html">Arete Scan</a>, <a href="coupleatlas/privacy.html">Couple Atlas</a>, <a href="venuelens/privacy.html">VenueLens</a>, <a href="surerec/privacy.html">SureRec</a>.</div>
     <nav aria-label="Elsewhere"><a href="mailto:hello@arete-robotics.com">hello@arete-robotics.com</a><a href="https://github.com/arete-robotics">GitHub</a><a href="https://huggingface.co/arete-robotics">Hugging Face</a></nav>
-    <p class="credit">Factory footage from Egocentric-10K by Build AI (Apache 2.0).</p>
+    <p class="credit">Factory footage from Egocentric-10K by Build AI (Apache 2.0), cut, colour graded and labelled by us.</p>
   </div>
 </footer>
 
@@ -296,6 +386,56 @@ document.querySelectorAll('.media video').forEach(v => {
   v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
   new IntersectionObserver(([e]) => { if (reduce || v.dataset.user === 'paused') return; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .1 }).observe(v);
 });
+// Hero: our labels drawn over the camera image, right of the divider.
+// media/hero-labels.json holds hand keypoints for every video frame and the wrist and grip values of the dataset.
+(async () => {
+  const stage = document.querySelector('.stage'), v = stage.querySelector('video'), c = stage.querySelector('canvas'), wipe = stage.querySelector('.wipe');
+  const cut = stage.querySelector('.cut'), cap = document.querySelector('.see figcaption'), g = c.getContext('2d');
+  const out = k => cap.querySelector(`[data-r=${k}]`);
+  let L;
+  try { L = await (await fetch('media/hero-labels.json')).json(); } catch { for (const el of [wipe, cut, cap]) el.hidden = true; cut.style.display = 'none'; return; }
+  const BONES = [[0,1,2,3,4],[0,5,6,7,8],[5,9,10,11,12],[9,13,14,15,16],[13,17,18,19,20],[0,17]];
+  const num = n => (n < 0 ? '\u2212' : '+') + Math.abs(n).toFixed(2);  // a sign on every value keeps the columns aligned
+  const wrist = h => h ? `${num(h[0])} ${num(h[1])} ${num(h[2])} m` : 'not found';
+  const grip = h => h ? `${(h[3] * 100).toFixed(1)} cm` : 'not found';
+  let frame = 0, shown = -1;
+  const draw = () => {
+    const w = c.width, h = c.height, k = w / L.w, t = wipe.value / 100;
+    const x = t * w;
+    stage.style.setProperty('--x', t * 100 + '%');
+    g.clearRect(0, 0, w, h);
+    g.save(); g.beginPath(); g.rect(x, 0, w - x, h); g.clip();
+    g.fillStyle = 'rgba(0,0,0,.56)'; g.fillRect(x, 0, w - x, h);
+    g.lineJoin = g.lineCap = 'round'; g.lineWidth = Math.max(w / 380, 2);
+    for (const p of L.kp[frame] || []) {
+      if (!p) continue;
+      g.strokeStyle = '#9FD6F0'; g.beginPath();
+      for (const b of BONES) b.forEach((j, i) => g[i ? 'lineTo' : 'moveTo'](p[2 * j] * k, p[2 * j + 1] * k));
+      g.stroke();
+      g.fillStyle = '#fff';
+      for (let j = 0; j < 21; j++) { g.beginPath(); g.arc(p[2 * j] * k, p[2 * j + 1] * k, Math.max(w / (j ? 300 : 190), 2), 0, 7); g.fill(); }
+    }
+    g.restore();
+    const tick = Math.floor(frame / 6);  // numbers change five times a second so they can be read
+    if (tick !== shown) {
+      shown = tick;
+      const e = L.ee.findLast(r => r[0] <= frame) || L.ee[0];
+      out('step').textContent = L.steps.findLast(r => r[0] <= frame)[1];
+      out('lw').textContent = wrist(e[1]); out('lg').textContent = grip(e[1]); out('rw').textContent = wrist(e[2]); out('rg').textContent = grip(e[2]);
+    }
+  };
+  const at = time => { frame = Math.min(Math.round(time * L.fps), L.kp.length - 1); draw(); };
+  new ResizeObserver(() => { const r = stage.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); c.width = r.width * d; c.height = r.height * d; draw(); }).observe(stage);
+  if (v.requestVideoFrameCallback) { const next = (_, m) => { at(m.mediaTime); v.requestVideoFrameCallback(next); }; v.requestVideoFrameCallback(next); }
+  else { const next = () => { if (!v.paused) at(v.currentTime); requestAnimationFrame(next); }; next(); }
+  let touched = false;
+  wipe.addEventListener('input', () => { touched = true; draw(); });
+  if (reduce) return;
+  const t0 = performance.now(), ease = p => 1 - Math.pow(2, -10 * p);
+  wipe.value = 100;
+  const sweep = now => { if (touched) return; const p = Math.min((now - t0 - 500) / 1400, 1); wipe.value = p <= 0 ? 100 : p === 1 ? 26 : 100 - 74 * ease(p); draw(); if (p < 1) requestAnimationFrame(sweep); };
+  requestAnimationFrame(sweep);
+})();
 // Latest: previous and next buttons
 const track = document.querySelector('.cards');
 const [prev, next] = document.querySelectorAll('.pager button');
